@@ -60,3 +60,10 @@ starter/
 ## Nộp bài
 
 Chép thư mục `starter/` thành repo mới **`EduHubWeb-Ch02-<MSSV>`** (public), commit ≥ 3 lần với message rõ nghĩa, bật GitHub Pages và ghi link vào README.
+## Run the project
+
+Open `index.html` in a web browser to view the EduHub website.
+
+## Tailwind CSS challenge
+
+The Tailwind CSS exercise is located in the `challenge-tailwind` folder.
