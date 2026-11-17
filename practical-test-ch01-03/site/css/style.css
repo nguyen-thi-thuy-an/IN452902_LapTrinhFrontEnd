@@ -1,0 +1,55 @@
+/* Câu 1b: viết CSS tại đây */
+:root{
+    --color-primary: #006CB4;
+    --color-danger: #E40C24;
+    --space: 16px;
+}
+*,*::before,::after{box-sizing: border-box;}
+body{
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+    color: #222;
+}
+a{color: var(--color-primary);}
+/*Đầu trang, logo trái-menu phải*/
+.site-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space);
+    padding: var(--space);
+    background: var(--color-primary);
+}
+.site-header a{color: #fff; text-decoration: none;}
+.logo{font-size: 1.25rem; font-weight: 700;}
+.menu{display: flex; gap: var(--space); margin: 0; padding: 0; list-style: none;}
+main{padding: var(--space); max-width: 1200px; margin: 0 auto;}
+.search-form{display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: var(--space);}
+.search-form input{flex: 1 1 200px; padding: 8px}
+.search-form button{padding: 8px 16px; border: 0; border-radius: 6px; background: var(--color-primary); color: #fff; cursor: pointer;}
+/*Danh sách card*/
+.event-list{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space);
+}
+@media(min-width: 768px){.event-list{grid-template-columns: repeat(2, 1fr);}}
+@media(min-width: 1200px){.event-list{grid-template-columns: repeat(3, 1fr);}}
+.card{
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: var(--space);
+}
+.card img{display: block; max-width: 100%; height: auto; border-radius: 4px;}
+.card h2{font-size: 1.1rem; margin: var(--space) 0 8px;}
+.card p{margin: 4px 0;}
+.badge{
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: #fff;
+    background: var(--color-danger);
+}
+.site-footer{padding: var(--space); text-align: center; border-top: 1px solid #ccc;}
