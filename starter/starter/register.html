@@ -17,6 +17,7 @@
     <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
     <!-- Ch02: một tệp CSS duy nhất, main.css tự @import các lớp còn lại -->
     <link rel="stylesheet" href="css/main.css">
+    <script type="module" src="src/register-page.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#noi-dung">Bỏ qua, đến nội dung chính</a>
@@ -40,86 +41,66 @@
 
     <main id="noi-dung" class="container page page--narrow">
       <h1>Đăng ký thành viên</h1>
-      <p class="page__intro">Điền thông tin bên dưới. Ô có dấu <abbr title="bắt buộc">*</abbr> là bắt buộc.</p>
+      <p class="page__intro">Tạo tài khoản để đăng ký tham gia sự kiện. Ô có dấu <abbr title="bắt buộc">*</abbr> là bắt buộc.</p>
 
-      <!-- Chưa có server: form gửi bằng GET để thấy dữ liệu trên thanh địa chỉ. Ch03 sẽ gửi tới API. -->
-      <form class="form" action="register.html" method="get">
+      <!-- Thông báo chung sau khi gửi: thành công (xanh) hoặc lỗi (đỏ). JS điền nội dung. -->
+      <div id="form-alert" aria-live="polite"></div>
+
+      <!-- novalidate: tắt bong bóng báo lỗi mặc định của trình duyệt để JS tự hiện lỗi
+           ngay dưới từng ô, cùng một chỗ với lỗi server trả về (400). -->
+      <form id="register-form" class="form" novalidate>
         <fieldset>
-          <legend>Thông tin sinh viên</legend>
+          <legend>Thông tin tài khoản</legend>
 
           <div class="form__grid">
             <p class="field">
               <label for="student-id">Mã số sinh viên <abbr title="bắt buộc">*</abbr></label>
               <input id="student-id" name="studentId" type="text" inputmode="numeric"
                      required pattern="[0-9]{10}" maxlength="10"
-                     aria-describedby="student-id-hint" autocomplete="off">
+                     aria-describedby="student-id-hint studentId-error" autocomplete="off">
               <small id="student-id-hint">Gồm đúng 10 chữ số, ví dụ 0024410123.</small>
+              <small id="studentId-error" class="field__error" data-error-for="studentId"></small>
             </p>
 
             <p class="field">
               <label for="full-name">Họ và tên <abbr title="bắt buộc">*</abbr></label>
-              <input id="full-name" name="name" type="text" required minlength="2" maxlength="100" autocomplete="name">
+              <input id="full-name" name="name" type="text" required minlength="2" maxlength="100"
+                     autocomplete="name" aria-describedby="name-error">
+              <small id="name-error" class="field__error" data-error-for="name"></small>
             </p>
 
             <p class="field field--full">
               <label for="email">Email <abbr title="bắt buộc">*</abbr></label>
               <input id="email" name="email" type="email" required autocomplete="email"
-                     placeholder="mssv@sv.dthu.edu.vn">
+                     placeholder="mssv@sv.dthu.edu.vn" aria-describedby="email-error">
+              <small id="email-error" class="field__error" data-error-for="email"></small>
             </p>
 
             <p class="field">
               <label for="password">Mật khẩu <abbr title="bắt buộc">*</abbr></label>
               <input id="password" name="password" type="password" required minlength="8"
-                     autocomplete="new-password" aria-describedby="password-hint">
+                     autocomplete="new-password" aria-describedby="password-hint password-error">
               <small id="password-hint">Ít nhất 8 ký tự.</small>
+              <small id="password-error" class="field__error" data-error-for="password"></small>
             </p>
 
             <p class="field">
-              <label for="birth-date">Ngày sinh</label>
-              <input id="birth-date" name="birthDate" type="date" min="1980-01-01" max="2010-12-31">
+              <label for="password-confirm">Nhập lại mật khẩu <abbr title="bắt buộc">*</abbr></label>
+              <input id="password-confirm" name="passwordConfirm" type="password" required
+                     autocomplete="new-password" aria-describedby="passwordConfirm-error">
+              <small id="passwordConfirm-error" class="field__error" data-error-for="passwordConfirm"></small>
             </p>
           </div>
         </fieldset>
 
-        <fieldset>
-          <legend>Sở thích</legend>
-
-          <p class="field">
-            <label for="club">Câu lạc bộ muốn tham gia</label>
-            <select id="club" name="club">
-              <option value="">— Chưa chọn —</option>
-              <option value="Tin học">CLB Tin học</option>
-              <option value="Tình nguyện">CLB Tình nguyện</option>
-              <option value="Tiếng Anh">CLB Tiếng Anh</option>
-              <option value="Âm nhạc">CLB Âm nhạc</option>
-              <option value="Bóng đá">CLB Bóng đá</option>
-              <option value="Kỹ năng mềm">CLB Kỹ năng mềm</option>
-            </select>
-          </p>
-
-          <fieldset class="choice-group">
-            <legend>Năm học hiện tại</legend>
-            <div class="choice-group__options">
-              <label class="choice"><input id="year-1" name="year" type="radio" value="1" checked> Năm 1</label>
-              <label class="choice"><input id="year-2" name="year" type="radio" value="2"> Năm 2</label>
-              <label class="choice"><input id="year-3" name="year" type="radio" value="3"> Năm 3</label>
-              <label class="choice"><input id="year-4" name="year" type="radio" value="4"> Năm 4</label>
-            </div>
-          </fieldset>
-
-          <p class="field">
-            <label for="intro">Giới thiệu ngắn về bản thân</label>
-            <textarea id="intro" name="intro" rows="4" maxlength="500"></textarea>
-          </p>
-        </fieldset>
-
-        <p class="field--check">
-          <input id="agree" name="agree" type="checkbox" required>
+        <div class="field--check">
+          <input id="agree" name="agree" type="checkbox" required aria-describedby="agree-error">
           <label for="agree">Tôi đồng ý với nội quy sinh hoạt câu lạc bộ <abbr title="bắt buộc">*</abbr></label>
-        </p>
+        </div>
+        <small id="agree-error" class="field__error" data-error-for="agree"></small>
 
         <p class="btn-row">
-          <button class="btn btn--primary" type="submit">Đăng ký</button>
+          <button class="btn btn--primary" type="submit">Tạo tài khoản</button>
           <button class="btn btn--ghost" type="reset">Nhập lại</button>
         </p>
       </form>
